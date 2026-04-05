@@ -1,0 +1,44 @@
+// GoClaw MCP Configuration Example
+// Thêm vào mục "tools.mcp_servers" trong config.json của GoClaw
+//
+// === Option 1: stdio (GoClaw chạy cùng máy với MCP server) ===
+{
+  "qlvb": {
+    "transport": "stdio",
+    "command": "python",
+    "args": ["C:/Users/bimat/OneDrive/Desktop/quybvmt/qlvb-mcp-server/server.py"],
+    "env": {
+      "QLVB_USERNAME": "env:QLVB_USERNAME",
+      "QLVB_PASSWORD": "env:QLVB_PASSWORD"
+    },
+    "tool_prefix": "qlvb_",
+    "timeout_sec": 120,
+    "enabled": true
+  }
+}
+
+// === Option 2: streamable-http (GoClaw trên VPS, MCP server trên máy khác) ===
+// Trước tiên chạy: python server.py --http 8080
+// {
+//   "qlvb": {
+//     "transport": "streamable-http",
+//     "url": "http://localhost:8080/mcp",
+//     "headers": {
+//       "Authorization": "env:QLVB_MCP_TOKEN"
+//     },
+//     "tool_prefix": "qlvb_",
+//     "timeout_sec": 120,
+//     "enabled": true
+//   }
+// }
+
+// === Claude Code / Claude Desktop ===
+// Thêm vào claude_desktop_config.json hoặc settings.json:
+// {
+//   "mcpServers": {
+//     "qlvb": {
+//       "command": "python",
+//       "args": ["C:/Users/bimat/OneDrive/Desktop/quybvmt/qlvb-mcp-server/server.py"]
+//     }
+//   }
+// }
